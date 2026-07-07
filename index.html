@@ -1,40 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <meta name="description" content="Teste sua memória!">
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jogo da Memória para 2 jogadores - Teste e exercite sua memória!">
+  <meta name="theme-color" content="#1a1a2e">
+  <title>Jogo da Memória - 2 Jogadores</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <h1 class="sidebar__title">Jogo da Memória</h1>
+    <div class="player" id="player1">
+      <span class="player__name" contenteditable="true" role="textbox" aria-label="Nome do Jogador 1">Jogador 1</span>
+      <span class="player__score" id="score1">0</span>
+    </div>
+    <div class="player" id="player2">
+      <span class="player__name" contenteditable="true" role="textbox" aria-label="Nome do Jogador 2">Jogador 2</span>
+      <span class="player__score" id="score2">0</span>
+    </div>
+    <div class="turn" id="turn" aria-live="polite">Vez do Jogador 1</div>
+    <div class="grid-select">
+      <label class="grid-select__label" for="gridSize">Grade</label>
+      <select class="grid-select__select" id="gridSize">
+        <option value="3x2">3 x 2</option>
+        <option value="4x3">4 x 3</option>
+        <option value="4x4">4 x 4</option>
+        <option value="5x4" selected>5 x 4</option>
+        <option value="6x5">6 x 5</option>
+      </select>
+    </div>
+    <button class="btn btn--restart" id="restart" type="button">Novo Jogo</button>
+  </aside>
 
-    <link rel="manifest" href="manifest.json">
+  <main class="main">
+    <section class="board" id="board" aria-label="Tabuleiro do jogo da memória">
+    </section>
+  </main>
 
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Jogo da Memória">
-    <meta name="apple-mobile-web-app-title" content="Jogo da Memória">
-    <meta name="theme-color" content="white">
-    <meta name="msapplication-navbutton-color" content="white">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="msapplication-starturl" content="index.html">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
+    <div class="overlay__content">
+      <h2 class="overlay__title" id="victory-title">Fim de Jogo!</h2>
+      <p class="overlay__message" id="victory-message"></p>
+      <button class="btn btn--play-again" id="playAgain" type="button">Jogar Novamente</button>
+    </div>
+  </div>
 
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
-    <link rel="mask-icon" href="assets/images/safari-pinned-tab.svg" color="#5bbad5">
-    <link rel="shortcut icon" href="favicon.ico">
-    <meta name="msapplication-TileColor" content="#ffc40d">
-    <meta name="msapplication-TileImage" content="assets/images/mstile-144x144.png">
-    <meta name="msapplication-config" content="browserconfig.xml">
-    <meta name="theme-color" content="#ffffff">
-
-    <title>JOGO DA MEMÓRIA</title>
-    <link rel="stylesheet" href="normalize.css" />
-    <link rel="stylesheet" href="jogo.css" />
-  </head>
-  <body>
-    <section class="memory-game"></section>
-
-    <script src="jogo.js"></script>
-  </body>
+  <script src="script.js"></script>
+</body>
 </html>
