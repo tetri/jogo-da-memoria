@@ -1,22 +1,22 @@
 function domReady(fn) {
   // If we're early to the party
-  document.addEventListener('DOMContentLoaded', fn);
+  document.addEventListener("DOMContentLoaded", fn);
   // If late; I mean on time.
   if (
-    document.readyState === 'interactive' ||
-    document.readyState === 'complete'
+    document.readyState === "interactive" ||
+    document.readyState === "complete"
   ) {
     fn();
   }
 }
 
-window.addEventListener('load', () => {
-  if ('serviceWorker' in navigator) {
+window.addEventListener("load", () => {
+  if ("serviceWorker" in navigator) {
     try {
-      navigator.serviceWorker.register('serviceWorker.js');
-      console.log('Service Worker Registered');
+      navigator.serviceWorker.register("serviceWorker.js");
+      console.log("Service Worker Registered");
     } catch (error) {
-      console.log('Service Worker Registration Failed');
+      console.log("Service Worker Registration Failed");
     }
   }
 });
@@ -57,8 +57,8 @@ function disableCards() {
   firstCard.removeEventListener("click", flipCard);
   secondCard.removeEventListener("click", flipCard);
 
-  //firstCard.classList.add("disable");
-  //secondCard.classList.add("disable");
+  firstCard.classList.add("disable");
+  secondCard.classList.add("disable");
 
   resetBoard();
 }
@@ -80,7 +80,7 @@ function resetBoard() {
 }
 
 function shuffle() {
-  cards.forEach(card => {
+  cards.forEach((card) => {
     card.style.order = Math.floor(Math.random() * cards.length);
   });
 }
@@ -89,7 +89,7 @@ function shuffleArray(array) {
   array.sort(() => Math.random() - 0.5);
 }
 
-var Time = function(nome, rotulo) {
+var Time = function (nome, rotulo) {
   this.nome = nome;
   this.rotulo = rotulo;
 };
@@ -111,11 +111,11 @@ times.push(new Time("Athletico Paranaense", "atletico-paranaense"));
 times.push(new Time("Botafogo", "botafogo"));
 times.push(new Time("São Paulo", "sao-paulo"));
 
-domReady(function() {
+domReady(function () {
   let memoryGame = document.querySelector(".memory-game");
 
   shuffleArray(times);
-  let tamanho = 20;
+  let tamanho = 16; //20;
   let controle = 0;
   for (time of times) {
     if (controle == tamanho) break;
@@ -126,14 +126,14 @@ domReady(function() {
 
     let frontFace = document.createElement("img");
     frontFace.className = "front-face";
-    frontFace.src = "assets/images/" + time.rotulo + ".svg";
+    frontFace.src = "assets/images/" + time.rotulo + ".jpg";
     frontFace.alt = time.nome;
 
     memoryCard.appendChild(frontFace);
 
     let backFace = document.createElement("img");
     backFace.className = "back-face";
-    backFace.src = "assets/images/cbf.svg";
+    backFace.src = "assets/images/back.jpg";
     backFace.alt = "Confederação Brasileira de Futebol";
 
     memoryCard.appendChild(backFace);
@@ -145,9 +145,7 @@ domReady(function() {
   }
 
   cards = document.querySelectorAll(".memory-card");
-  cards.forEach(card => card.addEventListener("click", flipCard));
+  cards.forEach((card) => card.addEventListener("click", flipCard));
 
   shuffle();
-
-  //cards.forEach(card => card.classList.add("flip")); //teste
 });

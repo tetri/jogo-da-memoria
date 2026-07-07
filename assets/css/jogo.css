@@ -1,3 +1,10 @@
+:root {
+  --color-background: gainsboro;
+  --color-front-face: #666;
+  --color-back-face: #565656;
+  --color-grayscale: grayscale(100%);
+}
+
 * {
   padding: 0;
   margin: 0;
@@ -7,7 +14,7 @@
 body {
   height: 100vh;
   display: flex;
-  background: gainsboro;
+  background: var(--color-background);
 }
 
 .memory-game {
@@ -17,17 +24,20 @@ body {
   display: flex;
   flex-wrap: wrap;
   perspective: 1000px;
+  flex-direction: row;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 20px;
 }
 
 .memory-card {
-  width: calc(20% - 10px);
-  height: calc(25% - 10px);
-  margin: 5px;
+  width: 120px;
+  height: 180px;
   position: relative;
   transform: scale(1);
   transform-style: preserve-3d;
   transition: transform 0.5s;
-  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
   cursor: pointer;
 }
 
@@ -41,15 +51,14 @@ body {
 }
 
 .disable img.front-face {
-  -webkit-filter: grayscale(100%);
-  filter: grayscale(100%);
+  -webkit-filter: var(--color-grayscale);
+  filter: var(--color-grayscale);
 }
 
 .front-face,
 .back-face {
   width: 100%;
   height: 100%;
-  padding: 20px;
   position: absolute;
   border-radius: 10px;
   backface-visibility: hidden;
@@ -57,9 +66,9 @@ body {
 
 .front-face {
   transform: rotateY(180deg);
-  background: #666;
+  background: var(--color-front-face);
 }
 
 .back-face {
-  background: #565656;
+  background: var(--color-back-face);
 }
