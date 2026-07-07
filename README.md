@@ -1,49 +1,43 @@
-# 🧠 Jogo da Memória 🎮
+# Jogo da Memória
 
 [![Licença](https://img.shields.io/github/license/tetri/jogo-da-memoria?color=blue)](LICENSE)
-[![Último commit](https://img.shields.io/github/last-commit/tetri/jogo-da-memoria)](https://github.com/tetri/jogo-da-memoria/commits/main)
-[![Tamanho do código](https://img.shields.io/github/repo-size/tetri/jogo-da-memoria)](https://github.com/tetri/jogo-da-memoria)
-[![Linguagens](https://img.shields.io/github/languages/count/tetri/jogo-da-memoria)](https://github.com/tetri/jogo-da-memoria)
+[![Último commit](https://img.shields.io/github/last-commit/tetri/jogo-da-memoria)](https://github.com/tetri/jogo-da-memoria/commits/master)
+[![Tamanho](https://img.shields.io/github/repo-size/tetri/jogo-da-memoria)](https://github.com/tetri/jogo-da-memoria)
 
-Um jogo da memória de times de futebol divertido e interativo desenvolvido com HTML, CSS e JavaScript.
+Jogo da memória para dois jogadores com grade configurável. Desenvolvido com HTML, CSS e JavaScript puro — sem dependências externas.
 
-## 🚀 Como Jogar
+## Como jogar
 
-1. Clone este repositório
-   ```bash
-   git clone https://github.com/tetri/jogo-da-memoria.git
-   ```
-2. Abra o arquivo `index.html` no seu navegador
-3. Clique nas cartas para encontrar os pares!
+1. Acesse [tetri.github.io/jogo-da-memoria](https://tetri.github.io/jogo-da-memoria) ou abra o `index.html` no navegador
+2. Clique em uma carta para virá-la
+3. Clique em outra carta para encontrar o par correspondente
+4. **Acertou** o par? O jogador ganha 1 ponto e continua jogando
+5. **Errou**? As cartas viram de volta e passa a vez para o outro jogador
+6. Vence quem tiver mais pares quando todas as cartas forem combinadas
 
-## ✨ Recursos em análise
+## Funcionalidades
 
-- [ ] Níveis de dificuldade
-- [ ] Contador de movimentos
-- [ ] Temporizador
-- [ ] Sistema de pontuação
-- [ ] Modo multiplayer
+- **Dois jogadores** com placar individual e indicador de vez
+- **Nomes editáveis** — clique no nome na sidebar para personalizar
+- **Grade configurável** — de `3x2` (6 cartas) até `6x5` (30 cartas)
+- **Cartas com inclinação aleatória** — leve variação visual entre as cartas
+- **Layout responsivo** — funciona em desktop e mobile (sidebar vira header em telas pequenas)
+- **Teclado** — navegação por `Tab` + `Enter`/`Espaço` para virar cartas
 
-## 🛠 Tecnologias
+## Tecnologias
 
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)]()
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)]()
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)]()
+- HTML5 semântico com ARIA
+- CSS3 (Grid, Flexbox, Custom Properties, animações 3D)
+- JavaScript ES2022 (classes com campos privados)
 
-## 🤝 Como Contribuir
+## Projeto
 
-Contribuições são bem-vindas! Siga estes passos:
+```
+index.html      — Estrutura da página
+style.css       — Estilos e layout
+script.js       — Lógica do jogo (classe MemoryGame)
+```
 
-1. Faça um fork do projeto
-2. Crie uma branch (`git checkout -b feature/nova-feature`)
-3. Commit suas mudanças (`git commit -m 'Adiciona nova feature'`)
-4. Push para a branch (`git push origin feature/nova-feature`)
-5. Abra um Pull Request
+## Licença
 
-## 📄 Licença
-
-Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
-
----
-
-Feito com 🧠 por [Tetri Mesquita](https://tetri.net) 👾
+Distribuído sob a licença MIT. Veja [LICENSE](LICENSE) para mais informações.
